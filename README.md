@@ -3,6 +3,8 @@
 
 一个功能强大的 Flarum 扩展，类似Discuz!的淘专辑，允许用户创建专辑来收藏和组织论坛中的帖子。
 
+> 本版本面向 **Flarum 2.x**。自 1.4.0 起使用 Flarum 2 原生 API Resources，不再需要 Flarum 1 API 兼容层。
+
 ## ✨ 主要功能
 
 ### 📚 专辑管理
@@ -61,6 +63,12 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
+## 📋 环境要求
+
+- Flarum 2.0+
+- PHP 8.1+
+- 无需额外的 Flarum 1 API 兼容扩展
+
 ## 🚀 安装
 
 ### 使用 Composer 安装
@@ -72,11 +80,11 @@ composer require wszdb/flarum-postalbums
 ### 手动安装
 
 1. 下载插件文件
-2. 解压到 `packages/flarum-postalbums` 目录
+2. 解压到 `packages/wszdb-postalbums` 目录
 3. 运行以下命令：
 
 ```bash
-cd packages/flarum-postalbums
+cd packages/wszdb-postalbums
 composer install
 npm install
 npm run build
@@ -200,6 +208,17 @@ npm run dev
 ```
 
 ## 📝 更新日志
+
+完整版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+### Version 1.4.0 (2027-01-01)
+
+- 后端迁移为 Flarum 2 原生 API Resources，移除 Flarum 1 API 控制器/序列化器
+- 不再依赖 Flarum 1 API 兼容扩展
+- 专辑列表支持筛选、搜索、分页和排序；专辑详情支持收藏项分页
+- 收藏项改用 `/api/album-items` 增删改
+- 修复专辑创建/编辑、收藏项编辑和“加入专辑”弹窗的表单提交
+- 详细变更见 [CHANGELOG.md](CHANGELOG.md)
 
 ### Version 1.2.0 (2025-11-08)
 

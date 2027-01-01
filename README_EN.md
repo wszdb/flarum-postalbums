@@ -4,6 +4,8 @@ A powerful Flarum extension that allows users to create albums to collect and or
 
 > 💡 **This extension was fully developed automatically by [AiPy](https://www.aipyaipy.com/), Invitation Code: XOFS**
 
+> This release targets **Flarum 2.x**. Since 1.4.0 it uses native Flarum 2 API Resources and no longer requires a Flarum 1 API compatibility layer.
+
 ## ✨ Main Features
 
 ### 📚 Album Management
@@ -62,6 +64,12 @@ A powerful Flarum extension that allows users to create albums to collect and or
 └─────────────────────────────────────────────────────────────┘
 ```
 
+## 📋 Requirements
+
+- Flarum 2.0+
+- PHP 8.1+
+- No additional Flarum 1 API compatibility extension required
+
 ## 🚀 Installation
 
 ### Install via Composer
@@ -73,11 +81,11 @@ composer require wszdb/flarum-postalbums
 ### Manual Installation
 
 1. Download the extension files
-2. Extract to `packages/flarum-postalbums` directory
+2. Extract to `packages/wszdb-postalbums` directory
 3. Run the following commands:
 
 ```bash
-cd packages/flarum-postalbums
+cd packages/wszdb-postalbums
 composer install
 npm install
 npm run build
@@ -202,6 +210,17 @@ npm run dev
 ```
 
 ## 📝 Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
+
+### Version 1.4.0 (2027-01-01)
+
+- Backend migrated to native Flarum 2 API Resources; removed Flarum 1 API controllers/serializers
+- No longer requires a Flarum 1 API compatibility extension
+- Album list supports filtering, search, pagination and sorting; album detail paginates items
+- Album items are created/updated/deleted via `/api/album-items`
+- Fixed form submission in album create/edit, item edit and add-to-album modals
+- See [CHANGELOG.md](CHANGELOG.md) for details
 
 ### Version 1.2.0 (2025-11-08)
 
