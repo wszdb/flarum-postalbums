@@ -41,7 +41,7 @@ export default class SelectAlbumModal extends Modal {
 
     return (
       <div className="Modal-body">
-        <div className="Form">
+        <form className="Form" onsubmit={(e) => this.onsubmit(e)}>
           <div className="Form-group">
             <p>将 <strong>{postTitle}</strong> 添加到：</p>
           </div>
@@ -84,7 +84,7 @@ export default class SelectAlbumModal extends Modal {
               取消
             </Button>
           </div>
-        </div>
+        </form>
       </div>
     );
   }
@@ -94,7 +94,7 @@ export default class SelectAlbumModal extends Modal {
       method: 'GET',
       url: app.forum.attribute('apiUrl') + '/albums',
       params: {
-        filter: { user: app.session.user.id() },
+        filter: { mine: true },
         page: { limit: 100 }
       }
     }).then((response) => {
@@ -117,11 +117,13 @@ export default class SelectAlbumModal extends Modal {
 
     app.request({
       method: 'POST',
-      url: `${app.forum.attribute('apiUrl')}/albums/${this.selectedAlbumId}/items`,
+      url: `${app.forum.attribute('apiUrl')}/album-items`,
       body: {
         data: {
-          attributes: {
-            post_id: post.id()
+          type: 'album-items',
+          relationships: {
+            album: { data: { type: 'albums', id: String(this.selectedAlbumId) } },
+            post: { data: { type: 'posts', id: String(post.id()) } }
           }
         }
       }

@@ -30,7 +30,7 @@ export default class AddToAlbumButton extends Component {
       method: 'GET',
       url: app.forum.attribute('apiUrl') + '/albums',
       params: {
-        filter: { user: app.session.user.id() },
+        filter: { mine: true },
         page: { limit: 1 }
       }
     }).then((response) => {

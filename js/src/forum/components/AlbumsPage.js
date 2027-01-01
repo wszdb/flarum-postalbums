@@ -272,7 +272,7 @@ export default class AlbumsPage extends Page {
         });
       }
       
-      this.total = response.meta?.total || 0;
+      this.total = response.meta?.page?.total ?? response.meta?.total ?? 0;
       this.totalPages = Math.ceil(this.total / this.limit);
       this.loading = false;
       m.redraw();

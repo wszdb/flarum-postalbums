@@ -26,7 +26,7 @@ export default class EditAlbumModal extends Modal {
 
     return (
       <div className="Modal-body">
-        <div className="Form">
+        <form className="Form" onsubmit={(e) => this.onsubmit(e)}>
           <div className="Form-group">
             <label>专辑标题 *</label>
             <input
@@ -65,7 +65,7 @@ export default class EditAlbumModal extends Modal {
               保存
             </Button>
           </div>
-        </div>
+        </form>
       </div>
     );
   }
@@ -87,6 +87,7 @@ export default class EditAlbumModal extends Modal {
       url: `${app.forum.attribute('apiUrl')}/albums/${album.id}`,
       body: {
         data: {
+          type: 'albums',
           attributes: {
             title: this.albumTitle.trim(),
             description: this.description.trim()

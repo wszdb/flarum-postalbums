@@ -48,7 +48,7 @@ export default class AddToAlbumModal extends Modal {
 
     return (
       <div className="Modal-body">
-        <div className="Form">
+        <form className="Form" onsubmit={(e) => this.onsubmit(e)}>
           <div className="Form-group">
             <label>选择专辑：</label>
             <select
@@ -84,7 +84,7 @@ export default class AddToAlbumModal extends Modal {
               取消
             </Button>
           </div>
-        </div>
+        </form>
       </div>
     );
   }
@@ -100,18 +100,16 @@ export default class AddToAlbumModal extends Modal {
     this.loading = true;
 
     const postId = this.post.id();
-    const postNumber = this.post.number();
-    const postType = postNumber === 1 ? 'discussion' : 'post';
 
     app.request({
       method: 'POST',
-      url: `${app.forum.attribute('apiUrl')}/albums/${this.selectedAlbumId}/items`,
+      url: `${app.forum.attribute('apiUrl')}/album-items`,
       body: {
         data: {
           type: 'album-items',
-          attributes: {
-            post_id: postId,
-            post_type: postType
+          relationships: {
+            album: { data: { type: 'albums', id: String(this.selectedAlbumId) } },
+            post: { data: { type: 'posts', id: String(postId) } }
           }
         }
       }

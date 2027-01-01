@@ -1,11 +1,9 @@
 import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
-import IndexPage from 'flarum/forum/components/IndexPage';
+import IndexSidebar from 'flarum/forum/components/IndexSidebar';
 import LinkButton from 'flarum/common/components/LinkButton';
 import Button from 'flarum/common/components/Button';
 import CommentPost from 'flarum/forum/components/CommentPost';
-import DiscussionPage from 'flarum/forum/components/DiscussionPage';
-import PostStream from 'flarum/forum/components/PostStream';
 import AlbumsPage from './components/AlbumsPage';
 import AlbumDetailPage from './components/AlbumDetailPage';
 import AddToAlbumModal from './components/AddToAlbumModal';
@@ -25,7 +23,7 @@ app.initializers.add('wszdb/flarum-postalbums', () => {
   };
 
   // 在侧边栏添加链接
-  extend(IndexPage.prototype, 'navItems', function (items) {
+  extend(IndexSidebar.prototype, 'navItems', function (items) {
     const displayName = app.forum.attribute('postalbums.display_name') || '帖子专辑';
     
     items.add(
@@ -62,49 +60,41 @@ app.initializers.add('wszdb/flarum-postalbums', () => {
     );
   });
 
-  // 在帖子流中添加推荐专辑（第一个帖子后或最后一个帖子后）
-  extend(PostStream.prototype, 'view', function (element) {
-    // 检查是否启用推荐功能
+  // PostStream is lazy-loaded in Flarum 2; extend by module path so the
+  // callbacks are applied once the class has loaded.
+  extend('flarum/forum/components/PostStream', 'afterFirstPostItems', function (items) {
     if (!app.forum.attribute('postalbums.show_recommendations')) {
       return;
     }
 
-    const position = app.forum.attribute('postalbums.recommendations_position');
-    const key = 'postalbums-recommendations';
-
-    if (position === 'first_post') {
-      // 在第一个帖子后插入 - 不使用 container
-      element.children?.splice(
-        1,
-        0,
-        <RecommendedAlbums key={key} />
-      );
-    }
-
-    if (position === 'last_post') {
-      // 在最后一个帖子后插入 - 不使用 container
-      element.children?.splice(
-        element.children.length - 1,
-        0,
-        <RecommendedAlbums key={key} />
-      );
+    if (app.forum.attribute('postalbums.recommendations_position') === 'first_post') {
+      items.add('postalbums-recommendations', <RecommendedAlbums key="postalbums-recommendations-first" />);
     }
   });
 
-  // 在回复框位置添加推荐专辑
-  extend(DiscussionPage.prototype, 'mainContent', function (items) {
-    // 检查是否启用推荐功能
+  extend('flarum/forum/components/PostStream', 'afterPostItems', function (items, post) {
     if (!app.forum.attribute('postalbums.show_recommendations')) {
       return;
     }
 
-    const position = app.forum.attribute('postalbums.recommendations_position');
+    if (app.forum.attribute('postalbums.recommendations_position') !== 'last_post') {
+      return;
+    }
 
-    if (position === 'reply_block') {
-      items.add(
-        'postalbums-recommendations',
-        <RecommendedAlbums />
-      );
+    const lastPostId = this.discussion?.data?.relationships?.lastPost?.data?.id;
+
+    if (lastPostId && post.id() === lastPostId) {
+      items.add('postalbums-recommendations', <RecommendedAlbums key="postalbums-recommendations-last" />);
+    }
+  });
+
+  extend('flarum/forum/components/PostStream', 'endItems', function (items) {
+    if (!app.forum.attribute('postalbums.show_recommendations')) {
+      return;
+    }
+
+    if (app.forum.attribute('postalbums.recommendations_position') === 'reply_block') {
+      items.add('postalbums-recommendations', <RecommendedAlbums key="postalbums-recommendations-reply" />);
     }
   });
 });

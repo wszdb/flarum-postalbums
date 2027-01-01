@@ -12,6 +12,8 @@
 namespace Wszdb\PostAlbums;
 
 use Flarum\Extend;
+use Wszdb\PostAlbums\Api\Resource\AlbumItemResource;
+use Wszdb\PostAlbums\Api\Resource\AlbumResource;
 use Wszdb\PostAlbums\Provider\MigrationServiceProvider;
 
 return [
@@ -33,23 +35,9 @@ return [
     // 注册本地化文件
     new Extend\Locales(__DIR__.'/locale'),
 
-    // 注册API路由
-    (new Extend\Routes('api'))
-        // 专辑路由
-        ->get('/albums', 'albums.index', Api\Controller\ListAlbumsController::class)
-        ->post('/albums', 'albums.create', Api\Controller\CreateAlbumController::class)
-        ->get('/albums/{id}', 'albums.show', Api\Controller\ShowAlbumController::class)
-        ->patch('/albums/{id}', 'albums.update', Api\Controller\UpdateAlbumController::class)
-        ->delete('/albums/{id}', 'albums.delete', Api\Controller\DeleteAlbumController::class)
-        
-        // 专辑收藏项路由
-        ->post('/albums/{id}/items', 'albums.items.create', Api\Controller\AddAlbumItemController::class)
-        ->patch('/albums/{albumId}/items/{id}', 'albums.items.update', Api\Controller\UpdateAlbumItemController::class)
-        ->delete('/albums/{id}/items/{itemId}', 'albums.items.delete', Api\Controller\RemoveAlbumItemController::class)
-        
-        // 专辑关注路由
-        ->post('/albums/{id}/follow', 'albums.follow', Api\Controller\FollowAlbumController::class)
-        ->delete('/albums/{id}/follow', 'albums.unfollow', Api\Controller\UnfollowAlbumController::class),
+    // 注册 Flarum 2 原生 API Resources
+    new Extend\ApiResource(AlbumResource::class),
+    new Extend\ApiResource(AlbumItemResource::class),
 
     // 注册设置
     (new Extend\Settings())

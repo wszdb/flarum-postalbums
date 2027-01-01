@@ -331,7 +331,7 @@ export default class AlbumDetailPage extends Page {
       method: 'GET',
       url: `${app.forum.attribute('apiUrl')}/albums/${id}`,
       params: {
-        include: 'user,items,items.post,items.post.discussion',
+        include: 'user,items',
         'page[offset]': offset,
         'page[limit]': this.limit
       }
@@ -395,7 +395,7 @@ export default class AlbumDetailPage extends Page {
 
     app.request({
       method: 'DELETE',
-      url: `${app.forum.attribute('apiUrl')}/albums/${item.albumId}/items/${item.id}`
+      url: `${app.forum.attribute('apiUrl')}/album-items/${item.id}`
     }).then(() => {
       this.loading = true;
       this.loadAlbum();

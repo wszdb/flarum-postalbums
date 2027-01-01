@@ -26,7 +26,7 @@ export default class EditItemTitleModal extends Modal {
 
     return (
       <div className="Modal-body">
-        <div className="Form">
+        <form className="Form" onsubmit={(e) => this.onsubmit(e)}>
           <div className="Form-group">
             <label>自定义标题</label>
             <input
@@ -51,7 +51,7 @@ export default class EditItemTitleModal extends Modal {
               保存
             </Button>
           </div>
-        </div>
+        </form>
       </div>
     );
   }
@@ -63,11 +63,12 @@ export default class EditItemTitleModal extends Modal {
 
     app.request({
       method: 'PATCH',
-      url: `${app.forum.attribute('apiUrl')}/albums/${this.albumId}/items/${this.itemId}`,
+      url: `${app.forum.attribute('apiUrl')}/album-items/${this.itemId}`,
       body: {
         data: {
+          type: 'album-items',
           attributes: {
-            custom_title: this.customTitle.trim()
+            customTitle: this.customTitle.trim()
           }
         }
       }

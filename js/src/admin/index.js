@@ -1,7 +1,7 @@
 import app from 'flarum/admin/app';
 
 app.initializers.add('wszdb/flarum-postalbums', () => {
-  app.extensionData
+  app.registry
     .for('wszdb-postalbums')
     .registerSetting({
       setting: 'postalbums.display_name',
@@ -26,13 +26,13 @@ app.initializers.add('wszdb/flarum-postalbums', () => {
     })
     .registerSetting({
       setting: 'postalbums.guest_access',
-      type: 'boolean',
+      type: 'switch',
       label: '允许游客访问',
       help: '是否允许未登录用户查看专辑'
     })
     .registerSetting({
       setting: 'postalbums.show_recommendations',
-      type: 'boolean',
+      type: 'switch',
       label: '显示推荐专辑',
       help: '在帖子页面显示推荐专辑'
     })
